@@ -24,6 +24,7 @@ Diseño de un convertidor analógico-digital de aproximaciones sucesivas (SAR) e
 
 - Intel Quartus (FPGA DE-SoC, dispositivo 5CSXFC6D6F31, programación por JTAG)
 - Cadence Virtuoso (diseño a nivel transistor)
+- Magic VLSI
 
 ## Estructura del repositorio
 
