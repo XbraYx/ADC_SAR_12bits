@@ -1,0 +1,33 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795463215
+<< metal1 >>
+rect -366 306 -34 534
+rect 32 0 84 40
+rect -40 -180 26 -46
+rect -356 -260 26 -180
+rect -40 -384 26 -260
+rect 54 -180 84 0
+rect 54 -260 342 -180
+rect 54 -430 84 -260
+rect 48 -458 84 -430
+rect -360 -900 -32 -672
+use sky130_fd_pr__nfet_01v8_QYLJYZ  sky130_fd_pr__nfet_01v8_QYLJYZ_0
+timestamp 1795463215
+transform -1 0 -7 0 -1 -799
+box -211 -579 211 579
+use sky130_fd_pr__pfet_01v8_MU3SVD  sky130_fd_pr__pfet_01v8_MU3SVD_0
+timestamp 1795463215
+transform -1 0 -7 0 1 364
+box -211 -584 211 584
+<< labels >>
+flabel metal1 -366 424 -366 424 0 FreeSans 320 0 0 0 Vp
+port 0 nsew
+flabel metal1 -360 -786 -360 -786 0 FreeSans 320 0 0 0 Vn
+port 1 nsew
+flabel metal1 -356 -222 -356 -222 0 FreeSans 320 0 0 0 IN
+port 2 nsew
+flabel metal1 342 -220 342 -220 0 FreeSans 320 0 0 0 IN_not
+port 3 nsew
+<< end >>

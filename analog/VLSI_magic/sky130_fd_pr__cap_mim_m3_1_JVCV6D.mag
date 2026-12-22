@@ -1,0 +1,33 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1794432918
+<< metal3 >>
+rect -850 583 849 611
+rect -850 -583 765 583
+rect 829 -583 849 583
+rect -850 -611 849 -583
+<< via3 >>
+rect 765 -583 829 583
+<< mimcap >>
+rect -750 471 650 511
+rect -750 -471 -710 471
+rect 610 -471 650 471
+rect -750 -511 650 -471
+<< mimcapcontact >>
+rect -710 -471 610 471
+<< metal4 >>
+rect 749 583 845 599
+rect -711 471 611 472
+rect -711 -471 -710 471
+rect 610 -471 611 471
+rect -711 -472 611 -471
+rect 749 -583 765 583
+rect 829 -583 845 583
+rect 749 -599 845 -583
+<< properties >>
+string FIXED_BBOX -850 -611 750 611
+string gencell sky130_fd_pr__cap_mim_m3_1
+string library sky130
+string parameters w 7 l 5.11 val 76.141 carea 2.00 cperi 0.19 nx 1 ny 1 dummy 0 square 0 lmin 2.00 wmin 2.00 lmax 30.0 wmax 30.0 dc 0 bconnect 1 tconnect 1 ccov 100
+<< end >>

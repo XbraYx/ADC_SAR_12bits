@@ -1,0 +1,114 @@
+
+Circuit 1 cell sky130_fd_pr__cap_mim_m3_1 and Circuit 2 cell sky130_fd_pr__cap_mim_m3_1 are black boxes.
+Equate elements:  no current cell.
+Device classes sky130_fd_pr__cap_mim_m3_1 and sky130_fd_pr__cap_mim_m3_1 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__pfet_01v8 and Circuit 2 cell sky130_fd_pr__pfet_01v8 are black boxes.
+Equate elements:  no current cell.
+Device classes sky130_fd_pr__pfet_01v8 and sky130_fd_pr__pfet_01v8 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Equate elements:  no current cell.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_MPGK7S in circuit tran_gate (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_NUEN6S in circuit tran_gate (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_2J4AK9 in circuit tran_gate (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_ZH42FF in circuit tran_gate (0)(1 instance)
+
+Subcircuit summary:
+Circuit 1: tran_gate                       |Circuit 2: tran_gate                       
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (2)                |sky130_fd_pr__pfet_01v8 (2)                
+sky130_fd_pr__nfet_01v8 (2)                |sky130_fd_pr__nfet_01v8 (2)                
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving automorphisms by property value.
+Resolving automorphisms by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: tran_gate                       |Circuit 2: tran_gate                       
+-------------------------------------------|-------------------------------------------
+Vref                                       |Vref                                       
+Cap_mim                                    |Cap_mim                                    
+CLK                                        |CLK                                        
+Vn                                         |Vn                                         
+Vp                                         |Vp                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes tran_gate and tran_gate are equivalent.
+Flattening unmatched subcell cap_com in circuit dac_top (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_F4GAMD in circuit dac_top (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_FQHAMD in circuit dac_top (0)(30 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_FJFAMD in circuit dac_top (0)(3 instances)
+Flattening unmatched subcell cap32 in circuit DAC_top (1)(2 instances)
+Flattening unmatched subcell cap16 in circuit DAC_top (1)(2 instances)
+Flattening unmatched subcell cap8 in circuit DAC_top (1)(2 instances)
+
+Flattening instances of tran_gate in cell dac_top (0) makes a better match
+Flattening instances of tran_gate in cell DAC_top (1) makes a better match
+Making another compare attempt.
+
+Class dac_top (0):  Merged 114 parallel devices.
+Class DAC_top (1):  Merged 114 parallel devices.
+Subcircuit summary:
+Circuit 1: dac_top                         |Circuit 2: DAC_top                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__cap_mim_m3_1 (127->13)       |sky130_fd_pr__cap_mim_m3_1 (127->13)       
+sky130_fd_pr__pfet_01v8 (72)               |sky130_fd_pr__pfet_01v8 (72)               
+sky130_fd_pr__nfet_01v8 (72)               |sky130_fd_pr__nfet_01v8 (72)               
+Number of devices: 157                     |Number of devices: 157                     
+Number of nets: 89                         |Number of nets: 89                         
+---------------------------------------------------------------------------------------
+Resolving automorphisms by property value.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dac_top                         |Circuit 2: DAC_top                         
+-------------------------------------------|-------------------------------------------
+Vin                                        |Vin                                        
+MSB_cap1_ctrl_Vn                           |MSB_cap1_crtl_Vn **Mismatch**              
+MSB_cap2_ctrl_Vn                           |MSB_cap2_crtl_Vn **Mismatch**              
+MSB_cap4_ctrl_Vn                           |MSB_cap4_crtl_Vn **Mismatch**              
+MSB_cap8_ctrl_Vn                           |MSB_cap8_crtl_Vn **Mismatch**              
+MSB_cap16_ctrl_Vn                          |MSB_cap16_crtl_Vn **Mismatch**             
+MSB_cap32_ctrl_Vn                          |MSB_cap32_crtl_Vn **Mismatch**             
+LSB_cap1_crtl_Vn                           |LSB_cap1_crtl_Vn                           
+LSB_cap2_crtl_Vn                           |LSB_cap2_crtl_Vn                           
+LSB_cap4_crtl_Vn                           |LSB_cap4_crtl_Vn                           
+LSB_cap8_crtl_Vn                           |LSB_cap8_crtl_Vn                           
+LSB_cap16_crtl_Vn                          |LSB_cap16_crtl_Vn                          
+LSB_cap32_crtl_Vn                          |LSB_cap32_crtl_Vn                          
+MSB_cap1_ctrl_Vp                           |MSB_cap1_crtl_Vp **Mismatch**              
+MSB_cap2_ctrl_Vp                           |MSB_cap2_crtl_Vp **Mismatch**              
+MSB_cap4_ctrl_Vp                           |MSB_cap4_crtl_Vp **Mismatch**              
+MSB_cap8_ctrl_Vp                           |MSB_cap8_crtl_Vp **Mismatch**              
+MSB_cap16_ctrl_Vp                          |MSB_cap16_crtl_Vp **Mismatch**             
+MSB_cap32_ctrl_Vp                          |MSB_cap32_crtl_Vp **Mismatch**             
+LSB_cap1_crtl_Vp                           |LSB_cap1_crtl_Vp                           
+LSB_cap2_crtl_Vp                           |LSB_cap2_crtl_Vp                           
+LSB_cap4_crtl_Vp                           |LSB_cap4_crtl_Vp                           
+LSB_cap8_crtl_Vp                           |LSB_cap8_crtl_Vp                           
+LSB_cap16_crtl_Vp                          |LSB_cap16_crtl_Vp                          
+LSB_cap32_crtl_Vp                          |LSB_cap32_crtl_Vp                          
+MSB_cap1_ctrl_Vin                          |MSB_cap1_crtl_Vin **Mismatch**             
+MSB_cap2_ctrl_Vin                          |MSB_cap2_crtl_Vin **Mismatch**             
+MSB_cap4_ctrl_Vin                          |MSB_cap4_crtl_Vin **Mismatch**             
+MSB_cap8_ctrl_Vin                          |MSB_cap8_crtl_Vin **Mismatch**             
+MSB_cap16_ctrl_Vin                         |MSB_cap16_crtl_Vin **Mismatch**            
+MSB_cap32_ctrl_Vin                         |MSB_cap32_crtl_Vin **Mismatch**            
+LSB_cap1_crtl_Vin                          |LSB_cap1_crtl_Vin                          
+LSB_cap2_crtl_Vin                          |LSB_cap2_crtl_Vin                          
+LSB_cap4_crtl_Vin                          |LSB_cap4_ctrl_Vin **Mismatch**             
+LSB_cap8_crtl_Vin                          |LSB_cap8_crtl_Vin                          
+LSB_cap16_crtl_Vin                         |LSB_cap16_crtl_Vin                         
+LSB_cap32_crtl_Vin                         |LSB_cap32_crtl_Vin                         
+Vp                                         |Vp                                         
+Vn                                         |Vn                                         
+Vdac                                       |Vdac                                       
+---------------------------------------------------------------------------------------
+Cell pin lists for dac_top and DAC_top altered to match.
+Device classes dac_top and DAC_top are equivalent.
+
+Final result: Top level cell failed pin matching.

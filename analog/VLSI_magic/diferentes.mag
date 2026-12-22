@@ -1,0 +1,33 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1794434462
+use sky130_fd_pr__cap_mim_m3_1_FJFAMD  sky130_fd_pr__cap_mim_m3_1_FJFAMD_0
+timestamp 1794434462
+transform 0 1 -1272 1 0 3060
+box -350 -300 349 300
+use sky130_fd_pr__cap_mim_m3_1_FJFAMD  sky130_fd_pr__cap_mim_m3_1_FJFAMD_1
+timestamp 1794434462
+transform 1 0 -7864 0 1 3828
+box -350 -300 349 300
+use sky130_fd_pr__cap_mim_m3_1_FRJPCK  sky130_fd_pr__cap_mim_m3_1_FRJPCK_0
+timestamp 1794432918
+transform 0 1 3028 -1 0 3119
+box -1650 -1084 1649 1084
+use sky130_fd_pr__cap_mim_m3_1_JVCV6D  sky130_fd_pr__cap_mim_m3_1_JVCV6D_0
+timestamp 1794432918
+transform 0 1 -145 -1 0 2287
+box -850 -611 849 611
+use sky130_fd_pr__cap_mim_m3_1_N5JMCX  sky130_fd_pr__cap_mim_m3_1_N5JMCX_0
+timestamp 1794432918
+transform 0 1 -204 1 0 4140
+box -590 -500 589 500
+use sky130_fd_pr__cap_mim_m3_1_PUUCU7  sky130_fd_pr__cap_mim_m3_1_PUUCU7_0
+timestamp 1794432918
+transform 0 1 1168 -1 0 3087
+box -1650 -582 1649 582
+use sky130_fd_pr__cap_mim_m3_1_SDWCKW  sky130_fd_pr__cap_mim_m3_1_SDWCKW_0
+timestamp 1794432918
+transform 0 1 -1230 -1 0 1963
+box -550 -310 549 310
+<< end >>

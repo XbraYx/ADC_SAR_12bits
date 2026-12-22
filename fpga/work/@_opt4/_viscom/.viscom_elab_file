@@ -1,0 +1,1 @@
+C:/intelFPGA/version/questa_fse/win64/VisualizerRls/bin/viscom.exe -nolock -quiet -jmem_size 393216 work.tb_ADC_SAR -quiet -auto_acc_if_foreign -work work +acc -allow_unnamed -o _opt4 -id 1-b42e99f580e0-6ad569c7-228-5bc4 +__betafsm

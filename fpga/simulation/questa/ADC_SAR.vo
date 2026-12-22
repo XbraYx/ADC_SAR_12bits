@@ -1,0 +1,2004 @@
+// Copyright (C) 2025  Altera Corporation. All rights reserved.
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and any partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, the Altera Quartus Prime License Agreement,
+// the Altera IP License Agreement, or other applicable license
+// agreement, including, without limitation, that your use is for
+// the sole purpose of programming logic devices manufactured by
+// Altera and sold by Altera or its authorized distributors.  Please
+// refer to the Altera Software License Subscription Agreements 
+// on the Quartus Prime software download page.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus Prime"
+// VERSION "Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition"
+
+// DATE "10/19/2026 00:04:04"
+
+// 
+// Device: Altera 5CSXFC6D6F31C6 Package FBGA896
+// 
+
+// 
+// This Verilog file should be used for Questa Intel FPGA (Verilog) only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module ADC_SAR (
+	clk,
+	rst,
+	start,
+	comparator_out,
+	busy,
+	done,
+	sar_code_result,
+	sar_code);
+input 	clk;
+input 	rst;
+input 	start;
+input 	comparator_out;
+output 	busy;
+output 	done;
+output 	[11:0] sar_code_result;
+output 	[11:0] sar_code;
+
+// Design Ports Information
+// busy	=>  Location: PIN_AD7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// done	=>  Location: PIN_AE12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[0]	=>  Location: PIN_W15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[1]	=>  Location: PIN_AK2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[2]	=>  Location: PIN_Y16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[3]	=>  Location: PIN_AK3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[4]	=>  Location: PIN_AJ1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[5]	=>  Location: PIN_AJ2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[6]	=>  Location: PIN_AH2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[7]	=>  Location: PIN_AH3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[8]	=>  Location: PIN_AH4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[9]	=>  Location: PIN_AH5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[10]	=>  Location: PIN_AG1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code_result[11]	=>  Location: PIN_AG2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[0]	=>  Location: PIN_AG5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[1]	=>  Location: PIN_AG6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[2]	=>  Location: PIN_AG7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[3]	=>  Location: PIN_AG8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[4]	=>  Location: PIN_AF4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[5]	=>  Location: PIN_AF5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[6]	=>  Location: PIN_AF6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[7]	=>  Location: PIN_AF8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[8]	=>  Location: PIN_AF9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[9]	=>  Location: PIN_AF10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[10]	=>  Location: PIN_AE7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sar_code[11]	=>  Location: PIN_AE9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// start	=>  Location: PIN_AB30,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// clk	=>  Location: PIN_AF14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rst	=>  Location: PIN_Y27,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// comparator_out	=>  Location: PIN_AE11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+wire \~QUARTUS_CREATED_GND~I_combout ;
+wire \clk~input_o ;
+wire \clk~inputCLKENA0_outclk ;
+wire \start~input_o ;
+wire \u_sar_controller|Selector4~0_combout ;
+wire \rst~input_o ;
+wire \u_sar_controller|state.IDLE~q ;
+wire \u_sar_controller|bit_index[0]~3_combout ;
+wire \u_sar_controller|bit_index[1]~2_combout ;
+wire \u_sar_controller|Equal0~0_combout ;
+wire \u_sar_controller|bit_index[3]~0_combout ;
+wire \u_sar_controller|bit_index[2]~1_combout ;
+wire \u_sar_controller|Equal0~1_combout ;
+wire \u_sar_controller|bit_index[0]~4_combout ;
+wire \u_sar_controller|state.SET_BIT~q ;
+wire \u_sar_controller|state.WAIT_DAC~q ;
+wire \u_sar_controller|state.COMPARE~q ;
+wire \u_sar_controller|state.NEXT_BIT~q ;
+wire \u_sar_controller|Selector9~0_combout ;
+wire \u_sar_controller|state.DONE~q ;
+wire \u_sar_controller|busy~0_combout ;
+wire \comparator_out~input_o ;
+wire \u_sar_register|Decoder0~0_combout ;
+wire \u_sar_register|sar_code~0_combout ;
+wire \u_sar_register|sar_code~1_combout ;
+wire \u_sar_register|sar_code_result[1]~feeder_combout ;
+wire \u_sar_register|Decoder0~1_combout ;
+wire \u_sar_register|sar_code~2_combout ;
+wire \u_sar_register|sar_code~3_combout ;
+wire \u_sar_register|Decoder0~2_combout ;
+wire \u_sar_register|sar_code~4_combout ;
+wire \u_sar_register|sar_code~5_combout ;
+wire \u_sar_register|sar_code~6_combout ;
+wire \u_sar_register|sar_code~7_combout ;
+wire \u_sar_register|Decoder0~3_combout ;
+wire \u_sar_register|sar_code~8_combout ;
+wire \u_sar_register|Decoder0~4_combout ;
+wire \u_sar_register|sar_code~9_combout ;
+wire \u_sar_register|sar_code~10_combout ;
+wire \u_sar_register|sar_code~11_combout ;
+wire \u_sar_register|sar_code_result[11]~feeder_combout ;
+wire [11:0] \u_sar_register|sar_code ;
+wire [11:0] \u_sar_register|sar_code_result ;
+wire [3:0] \u_sar_controller|bit_index ;
+
+
+// Location: IOOBUF_X6_Y0_N2
+cyclonev_io_obuf \busy~output (
+	.i(!\u_sar_controller|busy~0_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(busy),
+	.obar());
+// synopsys translate_off
+defparam \busy~output .bus_hold = "false";
+defparam \busy~output .open_drain_output = "false";
+defparam \busy~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X2_Y0_N59
+cyclonev_io_obuf \done~output (
+	.i(\u_sar_controller|state.DONE~q ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(done),
+	.obar());
+// synopsys translate_off
+defparam \done~output .bus_hold = "false";
+defparam \done~output .open_drain_output = "false";
+defparam \done~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X40_Y0_N2
+cyclonev_io_obuf \sar_code_result[0]~output (
+	.i(\u_sar_register|sar_code_result [0]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[0]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[0]~output .bus_hold = "false";
+defparam \sar_code_result[0]~output .open_drain_output = "false";
+defparam \sar_code_result[0]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X20_Y0_N36
+cyclonev_io_obuf \sar_code_result[1]~output (
+	.i(\u_sar_register|sar_code_result [1]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[1]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[1]~output .bus_hold = "false";
+defparam \sar_code_result[1]~output .open_drain_output = "false";
+defparam \sar_code_result[1]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X40_Y0_N19
+cyclonev_io_obuf \sar_code_result[2]~output (
+	.i(\u_sar_register|sar_code_result [2]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[2]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[2]~output .bus_hold = "false";
+defparam \sar_code_result[2]~output .open_drain_output = "false";
+defparam \sar_code_result[2]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X20_Y0_N53
+cyclonev_io_obuf \sar_code_result[3]~output (
+	.i(\u_sar_register|sar_code_result [3]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[3]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[3]~output .bus_hold = "false";
+defparam \sar_code_result[3]~output .open_drain_output = "false";
+defparam \sar_code_result[3]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X14_Y0_N2
+cyclonev_io_obuf \sar_code_result[4]~output (
+	.i(\u_sar_register|sar_code_result [4]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[4]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[4]~output .bus_hold = "false";
+defparam \sar_code_result[4]~output .open_drain_output = "false";
+defparam \sar_code_result[4]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X14_Y0_N19
+cyclonev_io_obuf \sar_code_result[5]~output (
+	.i(\u_sar_register|sar_code_result [5]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[5]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[5]~output .bus_hold = "false";
+defparam \sar_code_result[5]~output .open_drain_output = "false";
+defparam \sar_code_result[5]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X10_Y0_N59
+cyclonev_io_obuf \sar_code_result[6]~output (
+	.i(\u_sar_register|sar_code_result [6]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[6]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[6]~output .bus_hold = "false";
+defparam \sar_code_result[6]~output .open_drain_output = "false";
+defparam \sar_code_result[6]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X16_Y0_N53
+cyclonev_io_obuf \sar_code_result[7]~output (
+	.i(\u_sar_register|sar_code_result [7]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[7]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[7]~output .bus_hold = "false";
+defparam \sar_code_result[7]~output .open_drain_output = "false";
+defparam \sar_code_result[7]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X6_Y0_N53
+cyclonev_io_obuf \sar_code_result[8]~output (
+	.i(\u_sar_register|sar_code_result [8]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[8]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[8]~output .bus_hold = "false";
+defparam \sar_code_result[8]~output .open_drain_output = "false";
+defparam \sar_code_result[8]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X14_Y0_N53
+cyclonev_io_obuf \sar_code_result[9]~output (
+	.i(\u_sar_register|sar_code_result [9]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[9]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[9]~output .bus_hold = "false";
+defparam \sar_code_result[9]~output .open_drain_output = "false";
+defparam \sar_code_result[9]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X10_Y0_N42
+cyclonev_io_obuf \sar_code_result[10]~output (
+	.i(\u_sar_register|sar_code_result [10]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[10]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[10]~output .bus_hold = "false";
+defparam \sar_code_result[10]~output .open_drain_output = "false";
+defparam \sar_code_result[10]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X16_Y0_N36
+cyclonev_io_obuf \sar_code_result[11]~output (
+	.i(\u_sar_register|sar_code_result [11]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code_result[11]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code_result[11]~output .bus_hold = "false";
+defparam \sar_code_result[11]~output .open_drain_output = "false";
+defparam \sar_code_result[11]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X14_Y0_N36
+cyclonev_io_obuf \sar_code[0]~output (
+	.i(\u_sar_register|sar_code [0]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[0]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[0]~output .bus_hold = "false";
+defparam \sar_code[0]~output .open_drain_output = "false";
+defparam \sar_code[0]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X12_Y0_N53
+cyclonev_io_obuf \sar_code[1]~output (
+	.i(\u_sar_register|sar_code [1]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[1]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[1]~output .bus_hold = "false";
+defparam \sar_code[1]~output .open_drain_output = "false";
+defparam \sar_code[1]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X10_Y0_N93
+cyclonev_io_obuf \sar_code[2]~output (
+	.i(\u_sar_register|sar_code [2]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[2]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[2]~output .bus_hold = "false";
+defparam \sar_code[2]~output .open_drain_output = "false";
+defparam \sar_code[2]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X8_Y0_N53
+cyclonev_io_obuf \sar_code[3]~output (
+	.i(\u_sar_register|sar_code [3]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[3]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[3]~output .bus_hold = "false";
+defparam \sar_code[3]~output .open_drain_output = "false";
+defparam \sar_code[3]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X8_Y0_N2
+cyclonev_io_obuf \sar_code[4]~output (
+	.i(\u_sar_register|sar_code [4]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[4]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[4]~output .bus_hold = "false";
+defparam \sar_code[4]~output .open_drain_output = "false";
+defparam \sar_code[4]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X8_Y0_N19
+cyclonev_io_obuf \sar_code[5]~output (
+	.i(\u_sar_register|sar_code [5]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[5]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[5]~output .bus_hold = "false";
+defparam \sar_code[5]~output .open_drain_output = "false";
+defparam \sar_code[5]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X12_Y0_N36
+cyclonev_io_obuf \sar_code[6]~output (
+	.i(\u_sar_register|sar_code [6]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[6]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[6]~output .bus_hold = "false";
+defparam \sar_code[6]~output .open_drain_output = "false";
+defparam \sar_code[6]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X10_Y0_N76
+cyclonev_io_obuf \sar_code[7]~output (
+	.i(\u_sar_register|sar_code [7]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[7]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[7]~output .bus_hold = "false";
+defparam \sar_code[7]~output .open_drain_output = "false";
+defparam \sar_code[7]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X8_Y0_N36
+cyclonev_io_obuf \sar_code[8]~output (
+	.i(\u_sar_register|sar_code [8]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[8]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[8]~output .bus_hold = "false";
+defparam \sar_code[8]~output .open_drain_output = "false";
+defparam \sar_code[8]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X4_Y0_N53
+cyclonev_io_obuf \sar_code[9]~output (
+	.i(\u_sar_register|sar_code [9]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[9]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[9]~output .bus_hold = "false";
+defparam \sar_code[9]~output .open_drain_output = "false";
+defparam \sar_code[9]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X6_Y0_N19
+cyclonev_io_obuf \sar_code[10]~output (
+	.i(\u_sar_register|sar_code [10]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[10]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[10]~output .bus_hold = "false";
+defparam \sar_code[10]~output .open_drain_output = "false";
+defparam \sar_code[10]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X2_Y0_N93
+cyclonev_io_obuf \sar_code[11]~output (
+	.i(\u_sar_register|sar_code [11]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sar_code[11]),
+	.obar());
+// synopsys translate_off
+defparam \sar_code[11]~output .bus_hold = "false";
+defparam \sar_code[11]~output .open_drain_output = "false";
+defparam \sar_code[11]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOIBUF_X32_Y0_N1
+cyclonev_io_ibuf \clk~input (
+	.i(clk),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\clk~input_o ));
+// synopsys translate_off
+defparam \clk~input .bus_hold = "false";
+defparam \clk~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: CLKCTRL_G4
+cyclonev_clkena \clk~inputCLKENA0 (
+	.inclk(\clk~input_o ),
+	.ena(vcc),
+	.outclk(\clk~inputCLKENA0_outclk ),
+	.enaout());
+// synopsys translate_off
+defparam \clk~inputCLKENA0 .clock_type = "global clock";
+defparam \clk~inputCLKENA0 .disable_mode = "low";
+defparam \clk~inputCLKENA0 .ena_register_mode = "always enabled";
+defparam \clk~inputCLKENA0 .ena_register_power_up = "high";
+defparam \clk~inputCLKENA0 .test_syn = "high";
+// synopsys translate_on
+
+// Location: IOIBUF_X89_Y21_N4
+cyclonev_io_ibuf \start~input (
+	.i(start),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\start~input_o ));
+// synopsys translate_off
+defparam \start~input .bus_hold = "false";
+defparam \start~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N33
+cyclonev_lcell_comb \u_sar_controller|Selector4~0 (
+// Equation(s):
+// \u_sar_controller|Selector4~0_combout  = ( !\u_sar_controller|state.DONE~q  & ( (\u_sar_controller|state.IDLE~q ) # (\start~input_o ) ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\start~input_o ),
+	.datad(!\u_sar_controller|state.IDLE~q ),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|state.DONE~q ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|Selector4~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|Selector4~0 .extended_lut = "off";
+defparam \u_sar_controller|Selector4~0 .lut_mask = 64'h0FFF0FFF00000000;
+defparam \u_sar_controller|Selector4~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: IOIBUF_X89_Y25_N21
+cyclonev_io_ibuf \rst~input (
+	.i(rst),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\rst~input_o ));
+// synopsys translate_off
+defparam \rst~input .bus_hold = "false";
+defparam \rst~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N35
+dffeas \u_sar_controller|state.IDLE (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_controller|Selector4~0_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|state.IDLE~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|state.IDLE .is_wysiwyg = "true";
+defparam \u_sar_controller|state.IDLE .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N45
+cyclonev_lcell_comb \u_sar_controller|bit_index[0]~3 (
+// Equation(s):
+// \u_sar_controller|bit_index[0]~3_combout  = ( \u_sar_controller|bit_index [0] & ( \u_sar_controller|Equal0~1_combout  & ( (!\start~input_o ) # (\u_sar_controller|state.IDLE~q ) ) ) ) # ( !\u_sar_controller|bit_index [0] & ( 
+// \u_sar_controller|Equal0~1_combout  & ( \u_sar_controller|state.NEXT_BIT~q  ) ) ) # ( \u_sar_controller|bit_index [0] & ( !\u_sar_controller|Equal0~1_combout  & ( (!\u_sar_controller|state.NEXT_BIT~q  & ((!\start~input_o ) # 
+// (\u_sar_controller|state.IDLE~q ))) ) ) ) # ( !\u_sar_controller|bit_index [0] & ( !\u_sar_controller|Equal0~1_combout  & ( \u_sar_controller|state.NEXT_BIT~q  ) ) )
+
+	.dataa(!\u_sar_controller|state.NEXT_BIT~q ),
+	.datab(gnd),
+	.datac(!\start~input_o ),
+	.datad(!\u_sar_controller|state.IDLE~q ),
+	.datae(!\u_sar_controller|bit_index [0]),
+	.dataf(!\u_sar_controller|Equal0~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|bit_index[0]~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[0]~3 .extended_lut = "off";
+defparam \u_sar_controller|bit_index[0]~3 .lut_mask = 64'h5555A0AA5555F0FF;
+defparam \u_sar_controller|bit_index[0]~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N47
+dffeas \u_sar_controller|bit_index[0] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_controller|bit_index[0]~3_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|bit_index [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[0] .is_wysiwyg = "true";
+defparam \u_sar_controller|bit_index[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N6
+cyclonev_lcell_comb \u_sar_controller|bit_index[1]~2 (
+// Equation(s):
+// \u_sar_controller|bit_index[1]~2_combout  = ( \u_sar_controller|bit_index [1] & ( \u_sar_controller|bit_index [0] & ( (!\u_sar_controller|state.NEXT_BIT~q  & ((!\start~input_o ) # ((\u_sar_controller|state.IDLE~q )))) # (\u_sar_controller|state.NEXT_BIT~q 
+//  & (\u_sar_controller|Equal0~1_combout  & ((!\start~input_o ) # (\u_sar_controller|state.IDLE~q )))) ) ) ) # ( !\u_sar_controller|bit_index [1] & ( \u_sar_controller|bit_index [0] & ( (\u_sar_controller|state.NEXT_BIT~q  & 
+// ((!\u_sar_controller|Equal0~1_combout ) # ((\start~input_o  & !\u_sar_controller|state.IDLE~q )))) ) ) ) # ( \u_sar_controller|bit_index [1] & ( !\u_sar_controller|bit_index [0] & ( ((!\start~input_o ) # (\u_sar_controller|state.IDLE~q )) # 
+// (\u_sar_controller|state.NEXT_BIT~q ) ) ) )
+
+	.dataa(!\u_sar_controller|state.NEXT_BIT~q ),
+	.datab(!\start~input_o ),
+	.datac(!\u_sar_controller|state.IDLE~q ),
+	.datad(!\u_sar_controller|Equal0~1_combout ),
+	.datae(!\u_sar_controller|bit_index [1]),
+	.dataf(!\u_sar_controller|bit_index [0]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|bit_index[1]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[1]~2 .extended_lut = "off";
+defparam \u_sar_controller|bit_index[1]~2 .lut_mask = 64'h0000DFDF55108ACF;
+defparam \u_sar_controller|bit_index[1]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N8
+dffeas \u_sar_controller|bit_index[1] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_controller|bit_index[1]~2_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|bit_index [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[1] .is_wysiwyg = "true";
+defparam \u_sar_controller|bit_index[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N33
+cyclonev_lcell_comb \u_sar_controller|Equal0~0 (
+// Equation(s):
+// \u_sar_controller|Equal0~0_combout  = ( \u_sar_controller|bit_index [0] & ( \u_sar_controller|bit_index [1] ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\u_sar_controller|bit_index [1]),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|bit_index [0]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|Equal0~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|Equal0~0 .extended_lut = "off";
+defparam \u_sar_controller|Equal0~0 .lut_mask = 64'h000000000F0F0F0F;
+defparam \u_sar_controller|Equal0~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N48
+cyclonev_lcell_comb \u_sar_controller|bit_index[3]~0 (
+// Equation(s):
+// \u_sar_controller|bit_index[3]~0_combout  = ( \u_sar_controller|bit_index [3] & ( \u_sar_controller|Equal0~0_combout  & ( ((!\start~input_o ) # ((\u_sar_controller|bit_index [2] & \u_sar_controller|state.NEXT_BIT~q ))) # (\u_sar_controller|state.IDLE~q ) 
+// ) ) ) # ( !\u_sar_controller|bit_index [3] & ( \u_sar_controller|Equal0~0_combout  & ( (!\u_sar_controller|bit_index [2] & \u_sar_controller|state.NEXT_BIT~q ) ) ) ) # ( \u_sar_controller|bit_index [3] & ( !\u_sar_controller|Equal0~0_combout  & ( 
+// ((!\start~input_o ) # (\u_sar_controller|state.NEXT_BIT~q )) # (\u_sar_controller|state.IDLE~q ) ) ) )
+
+	.dataa(!\u_sar_controller|state.IDLE~q ),
+	.datab(!\start~input_o ),
+	.datac(!\u_sar_controller|bit_index [2]),
+	.datad(!\u_sar_controller|state.NEXT_BIT~q ),
+	.datae(!\u_sar_controller|bit_index [3]),
+	.dataf(!\u_sar_controller|Equal0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|bit_index[3]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[3]~0 .extended_lut = "off";
+defparam \u_sar_controller|bit_index[3]~0 .lut_mask = 64'h0000DDFF00F0DDDF;
+defparam \u_sar_controller|bit_index[3]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N50
+dffeas \u_sar_controller|bit_index[3] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_controller|bit_index[3]~0_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|bit_index [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[3] .is_wysiwyg = "true";
+defparam \u_sar_controller|bit_index[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N24
+cyclonev_lcell_comb \u_sar_controller|bit_index[2]~1 (
+// Equation(s):
+// \u_sar_controller|bit_index[2]~1_combout  = ( \u_sar_controller|bit_index [2] & ( \u_sar_controller|Equal0~0_combout  & ( (!\u_sar_controller|state.IDLE~q  & (!\start~input_o )) # (\u_sar_controller|state.IDLE~q  & ((!\u_sar_controller|state.NEXT_BIT~q 
+// ))) ) ) ) # ( !\u_sar_controller|bit_index [2] & ( \u_sar_controller|Equal0~0_combout  & ( (!\u_sar_controller|bit_index [3] & (\u_sar_controller|state.IDLE~q  & \u_sar_controller|state.NEXT_BIT~q )) ) ) ) # ( \u_sar_controller|bit_index [2] & ( 
+// !\u_sar_controller|Equal0~0_combout  & ( (!\start~input_o ) # (\u_sar_controller|state.IDLE~q ) ) ) )
+
+	.dataa(!\u_sar_controller|bit_index [3]),
+	.datab(!\start~input_o ),
+	.datac(!\u_sar_controller|state.IDLE~q ),
+	.datad(!\u_sar_controller|state.NEXT_BIT~q ),
+	.datae(!\u_sar_controller|bit_index [2]),
+	.dataf(!\u_sar_controller|Equal0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|bit_index[2]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[2]~1 .extended_lut = "off";
+defparam \u_sar_controller|bit_index[2]~1 .lut_mask = 64'h0000CFCF000ACFC0;
+defparam \u_sar_controller|bit_index[2]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N26
+dffeas \u_sar_controller|bit_index[2] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_controller|bit_index[2]~1_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|bit_index [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[2] .is_wysiwyg = "true";
+defparam \u_sar_controller|bit_index[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N30
+cyclonev_lcell_comb \u_sar_controller|Equal0~1 (
+// Equation(s):
+// \u_sar_controller|Equal0~1_combout  = ( \u_sar_controller|bit_index [3] & ( (!\u_sar_controller|bit_index [2] & (\u_sar_controller|bit_index [1] & \u_sar_controller|bit_index [0])) ) )
+
+	.dataa(!\u_sar_controller|bit_index [2]),
+	.datab(!\u_sar_controller|bit_index [1]),
+	.datac(!\u_sar_controller|bit_index [0]),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|bit_index [3]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|Equal0~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|Equal0~1 .extended_lut = "off";
+defparam \u_sar_controller|Equal0~1 .lut_mask = 64'h0000000002020202;
+defparam \u_sar_controller|Equal0~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N45
+cyclonev_lcell_comb \u_sar_controller|bit_index[0]~4 (
+// Equation(s):
+// \u_sar_controller|bit_index[0]~4_combout  = ( \u_sar_controller|Equal0~1_combout  & ( (!\u_sar_controller|state.IDLE~q  & \start~input_o ) ) ) # ( !\u_sar_controller|Equal0~1_combout  & ( ((!\u_sar_controller|state.IDLE~q  & \start~input_o )) # 
+// (\u_sar_controller|state.NEXT_BIT~q ) ) )
+
+	.dataa(!\u_sar_controller|state.IDLE~q ),
+	.datab(gnd),
+	.datac(!\start~input_o ),
+	.datad(!\u_sar_controller|state.NEXT_BIT~q ),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|Equal0~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|bit_index[0]~4_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|bit_index[0]~4 .extended_lut = "off";
+defparam \u_sar_controller|bit_index[0]~4 .lut_mask = 64'h0AFF0AFF0A0A0A0A;
+defparam \u_sar_controller|bit_index[0]~4 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N47
+dffeas \u_sar_controller|state.SET_BIT (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_controller|bit_index[0]~4_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|state.SET_BIT~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|state.SET_BIT .is_wysiwyg = "true";
+defparam \u_sar_controller|state.SET_BIT .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N29
+dffeas \u_sar_controller|state.WAIT_DAC (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_controller|state.SET_BIT~q ),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|state.WAIT_DAC~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|state.WAIT_DAC .is_wysiwyg = "true";
+defparam \u_sar_controller|state.WAIT_DAC .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N41
+dffeas \u_sar_controller|state.COMPARE (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_controller|state.WAIT_DAC~q ),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|state.COMPARE~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|state.COMPARE .is_wysiwyg = "true";
+defparam \u_sar_controller|state.COMPARE .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N2
+dffeas \u_sar_controller|state.NEXT_BIT (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_controller|state.COMPARE~q ),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|state.NEXT_BIT~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|state.NEXT_BIT .is_wysiwyg = "true";
+defparam \u_sar_controller|state.NEXT_BIT .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N51
+cyclonev_lcell_comb \u_sar_controller|Selector9~0 (
+// Equation(s):
+// \u_sar_controller|Selector9~0_combout  = ( \u_sar_controller|bit_index [0] & ( \u_sar_controller|bit_index [1] & ( (\u_sar_controller|state.NEXT_BIT~q  & (\u_sar_controller|bit_index [3] & !\u_sar_controller|bit_index [2])) ) ) )
+
+	.dataa(!\u_sar_controller|state.NEXT_BIT~q ),
+	.datab(gnd),
+	.datac(!\u_sar_controller|bit_index [3]),
+	.datad(!\u_sar_controller|bit_index [2]),
+	.datae(!\u_sar_controller|bit_index [0]),
+	.dataf(!\u_sar_controller|bit_index [1]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|Selector9~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|Selector9~0 .extended_lut = "off";
+defparam \u_sar_controller|Selector9~0 .lut_mask = 64'h0000000000000500;
+defparam \u_sar_controller|Selector9~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N53
+dffeas \u_sar_controller|state.DONE (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_controller|Selector9~0_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_controller|state.DONE~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_controller|state.DONE .is_wysiwyg = "true";
+defparam \u_sar_controller|state.DONE .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N54
+cyclonev_lcell_comb \u_sar_controller|busy~0 (
+// Equation(s):
+// \u_sar_controller|busy~0_combout  = (!\u_sar_controller|state.IDLE~q ) # (\u_sar_controller|state.DONE~q )
+
+	.dataa(!\u_sar_controller|state.DONE~q ),
+	.datab(gnd),
+	.datac(!\u_sar_controller|state.IDLE~q ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_controller|busy~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_controller|busy~0 .extended_lut = "off";
+defparam \u_sar_controller|busy~0 .lut_mask = 64'hF5F5F5F5F5F5F5F5;
+defparam \u_sar_controller|busy~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: IOIBUF_X4_Y0_N35
+cyclonev_io_ibuf \comparator_out~input (
+	.i(comparator_out),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\comparator_out~input_o ));
+// synopsys translate_off
+defparam \comparator_out~input .bus_hold = "false";
+defparam \comparator_out~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N3
+cyclonev_lcell_comb \u_sar_register|Decoder0~0 (
+// Equation(s):
+// \u_sar_register|Decoder0~0_combout  = ( \u_sar_controller|bit_index [3] & ( (!\u_sar_controller|bit_index [2] & (((!\comparator_out~input_o  & \u_sar_controller|state.COMPARE~q )) # (\u_sar_controller|state.SET_BIT~q ))) ) )
+
+	.dataa(!\u_sar_controller|bit_index [2]),
+	.datab(!\comparator_out~input_o ),
+	.datac(!\u_sar_controller|state.COMPARE~q ),
+	.datad(!\u_sar_controller|state.SET_BIT~q ),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|bit_index [3]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|Decoder0~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|Decoder0~0 .extended_lut = "off";
+defparam \u_sar_register|Decoder0~0 .lut_mask = 64'h0000000008AA08AA;
+defparam \u_sar_register|Decoder0~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N42
+cyclonev_lcell_comb \u_sar_register|sar_code~0 (
+// Equation(s):
+// \u_sar_register|sar_code~0_combout  = ( \u_sar_controller|Equal0~0_combout  & ( (!\u_sar_register|Decoder0~0_combout  & ((\u_sar_register|sar_code [0]))) # (\u_sar_register|Decoder0~0_combout  & (\u_sar_controller|state.SET_BIT~q )) ) ) # ( 
+// !\u_sar_controller|Equal0~0_combout  & ( \u_sar_register|sar_code [0] ) )
+
+	.dataa(gnd),
+	.datab(!\u_sar_controller|state.SET_BIT~q ),
+	.datac(!\u_sar_register|Decoder0~0_combout ),
+	.datad(!\u_sar_register|sar_code [0]),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|Equal0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~0 .extended_lut = "off";
+defparam \u_sar_register|sar_code~0 .lut_mask = 64'h00FF00FF03F303F3;
+defparam \u_sar_register|sar_code~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N44
+dffeas \u_sar_register|sar_code[0] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~0_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[0] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N2
+dffeas \u_sar_register|sar_code_result[0] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [0]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[0] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N21
+cyclonev_lcell_comb \u_sar_register|sar_code~1 (
+// Equation(s):
+// \u_sar_register|sar_code~1_combout  = ( \u_sar_register|Decoder0~0_combout  & ( (!\u_sar_controller|bit_index [0] & ((!\u_sar_controller|bit_index [1] & ((\u_sar_register|sar_code [1]))) # (\u_sar_controller|bit_index [1] & 
+// (\u_sar_controller|state.SET_BIT~q )))) # (\u_sar_controller|bit_index [0] & (((\u_sar_register|sar_code [1])))) ) ) # ( !\u_sar_register|Decoder0~0_combout  & ( \u_sar_register|sar_code [1] ) )
+
+	.dataa(!\u_sar_controller|bit_index [0]),
+	.datab(!\u_sar_controller|bit_index [1]),
+	.datac(!\u_sar_controller|state.SET_BIT~q ),
+	.datad(!\u_sar_register|sar_code [1]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~1 .extended_lut = "off";
+defparam \u_sar_register|sar_code~1 .lut_mask = 64'h00FF00FF02DF02DF;
+defparam \u_sar_register|sar_code~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N23
+dffeas \u_sar_register|sar_code[1] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~1_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[1] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N0
+cyclonev_lcell_comb \u_sar_register|sar_code_result[1]~feeder (
+// Equation(s):
+// \u_sar_register|sar_code_result[1]~feeder_combout  = \u_sar_register|sar_code [1]
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\u_sar_register|sar_code [1]),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code_result[1]~feeder_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[1]~feeder .extended_lut = "off";
+defparam \u_sar_register|sar_code_result[1]~feeder .lut_mask = 64'h0F0F0F0F0F0F0F0F;
+defparam \u_sar_register|sar_code_result[1]~feeder .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N1
+dffeas \u_sar_register|sar_code_result[1] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code_result[1]~feeder_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[1] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N12
+cyclonev_lcell_comb \u_sar_register|Decoder0~1 (
+// Equation(s):
+// \u_sar_register|Decoder0~1_combout  = ( !\u_sar_controller|bit_index [1] & ( \u_sar_controller|bit_index [0] ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!\u_sar_controller|bit_index [0]),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|bit_index [1]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|Decoder0~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|Decoder0~1 .extended_lut = "off";
+defparam \u_sar_register|Decoder0~1 .lut_mask = 64'h00FF00FF00000000;
+defparam \u_sar_register|Decoder0~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N9
+cyclonev_lcell_comb \u_sar_register|sar_code~2 (
+// Equation(s):
+// \u_sar_register|sar_code~2_combout  = ( \u_sar_register|Decoder0~0_combout  & ( (!\u_sar_register|Decoder0~1_combout  & ((\u_sar_register|sar_code [2]))) # (\u_sar_register|Decoder0~1_combout  & (\u_sar_controller|state.SET_BIT~q )) ) ) # ( 
+// !\u_sar_register|Decoder0~0_combout  & ( \u_sar_register|sar_code [2] ) )
+
+	.dataa(!\u_sar_controller|state.SET_BIT~q ),
+	.datab(gnd),
+	.datac(!\u_sar_register|Decoder0~1_combout ),
+	.datad(!\u_sar_register|sar_code [2]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~2 .extended_lut = "off";
+defparam \u_sar_register|sar_code~2 .lut_mask = 64'h00FF00FF05F505F5;
+defparam \u_sar_register|sar_code~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N11
+dffeas \u_sar_register|sar_code[2] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~2_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[2] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N19
+dffeas \u_sar_register|sar_code_result[2] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [2]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[2] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N15
+cyclonev_lcell_comb \u_sar_register|sar_code~3 (
+// Equation(s):
+// \u_sar_register|sar_code~3_combout  = ( \u_sar_register|Decoder0~0_combout  & ( (!\u_sar_controller|bit_index [1] & ((!\u_sar_controller|bit_index [0] & (\u_sar_controller|state.SET_BIT~q )) # (\u_sar_controller|bit_index [0] & ((\u_sar_register|sar_code 
+// [3]))))) # (\u_sar_controller|bit_index [1] & (((\u_sar_register|sar_code [3])))) ) ) # ( !\u_sar_register|Decoder0~0_combout  & ( \u_sar_register|sar_code [3] ) )
+
+	.dataa(!\u_sar_controller|state.SET_BIT~q ),
+	.datab(!\u_sar_controller|bit_index [1]),
+	.datac(!\u_sar_controller|bit_index [0]),
+	.datad(!\u_sar_register|sar_code [3]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~3 .extended_lut = "off";
+defparam \u_sar_register|sar_code~3 .lut_mask = 64'h00FF00FF407F407F;
+defparam \u_sar_register|sar_code~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N17
+dffeas \u_sar_register|sar_code[3] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~3_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[3] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N40
+dffeas \u_sar_register|sar_code_result[3] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [3]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[3] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N24
+cyclonev_lcell_comb \u_sar_register|Decoder0~2 (
+// Equation(s):
+// \u_sar_register|Decoder0~2_combout  = ( \u_sar_controller|bit_index [3] & ( \u_sar_controller|bit_index [2] & ( ((!\comparator_out~input_o  & \u_sar_controller|state.COMPARE~q )) # (\u_sar_controller|state.SET_BIT~q ) ) ) )
+
+	.dataa(gnd),
+	.datab(!\comparator_out~input_o ),
+	.datac(!\u_sar_controller|state.SET_BIT~q ),
+	.datad(!\u_sar_controller|state.COMPARE~q ),
+	.datae(!\u_sar_controller|bit_index [3]),
+	.dataf(!\u_sar_controller|bit_index [2]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|Decoder0~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|Decoder0~2 .extended_lut = "off";
+defparam \u_sar_register|Decoder0~2 .lut_mask = 64'h0000000000000FCF;
+defparam \u_sar_register|Decoder0~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N36
+cyclonev_lcell_comb \u_sar_register|sar_code~4 (
+// Equation(s):
+// \u_sar_register|sar_code~4_combout  = ( \u_sar_register|Decoder0~2_combout  & ( (!\u_sar_controller|Equal0~0_combout  & ((\u_sar_register|sar_code [4]))) # (\u_sar_controller|Equal0~0_combout  & (\u_sar_controller|state.SET_BIT~q )) ) ) # ( 
+// !\u_sar_register|Decoder0~2_combout  & ( \u_sar_register|sar_code [4] ) )
+
+	.dataa(gnd),
+	.datab(!\u_sar_controller|state.SET_BIT~q ),
+	.datac(!\u_sar_controller|Equal0~0_combout ),
+	.datad(!\u_sar_register|sar_code [4]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~4_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~4 .extended_lut = "off";
+defparam \u_sar_register|sar_code~4 .lut_mask = 64'h00FF00FF03F303F3;
+defparam \u_sar_register|sar_code~4 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N38
+dffeas \u_sar_register|sar_code[4] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~4_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[4] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N58
+dffeas \u_sar_register|sar_code_result[4] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [4]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[4] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N3
+cyclonev_lcell_comb \u_sar_register|sar_code~5 (
+// Equation(s):
+// \u_sar_register|sar_code~5_combout  = ( \u_sar_register|sar_code [5] & ( \u_sar_register|Decoder0~2_combout  & ( (!\u_sar_controller|bit_index [1]) # ((\u_sar_controller|state.SET_BIT~q ) # (\u_sar_controller|bit_index [0])) ) ) ) # ( 
+// !\u_sar_register|sar_code [5] & ( \u_sar_register|Decoder0~2_combout  & ( (\u_sar_controller|bit_index [1] & (!\u_sar_controller|bit_index [0] & \u_sar_controller|state.SET_BIT~q )) ) ) ) # ( \u_sar_register|sar_code [5] & ( 
+// !\u_sar_register|Decoder0~2_combout  ) )
+
+	.dataa(gnd),
+	.datab(!\u_sar_controller|bit_index [1]),
+	.datac(!\u_sar_controller|bit_index [0]),
+	.datad(!\u_sar_controller|state.SET_BIT~q ),
+	.datae(!\u_sar_register|sar_code [5]),
+	.dataf(!\u_sar_register|Decoder0~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~5_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~5 .extended_lut = "off";
+defparam \u_sar_register|sar_code~5 .lut_mask = 64'h0000FFFF0030CFFF;
+defparam \u_sar_register|sar_code~5 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N5
+dffeas \u_sar_register|sar_code[5] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~5_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[5] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N35
+dffeas \u_sar_register|sar_code_result[5] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [5]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[5] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N6
+cyclonev_lcell_comb \u_sar_register|sar_code~6 (
+// Equation(s):
+// \u_sar_register|sar_code~6_combout  = ( \u_sar_register|Decoder0~2_combout  & ( (!\u_sar_register|Decoder0~1_combout  & ((\u_sar_register|sar_code [6]))) # (\u_sar_register|Decoder0~1_combout  & (\u_sar_controller|state.SET_BIT~q )) ) ) # ( 
+// !\u_sar_register|Decoder0~2_combout  & ( \u_sar_register|sar_code [6] ) )
+
+	.dataa(!\u_sar_controller|state.SET_BIT~q ),
+	.datab(!\u_sar_register|Decoder0~1_combout ),
+	.datac(gnd),
+	.datad(!\u_sar_register|sar_code [6]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~6_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~6 .extended_lut = "off";
+defparam \u_sar_register|sar_code~6 .lut_mask = 64'h00FF00FF11DD11DD;
+defparam \u_sar_register|sar_code~6 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N8
+dffeas \u_sar_register|sar_code[6] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~6_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[6] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N25
+dffeas \u_sar_register|sar_code_result[6] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [6]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[6] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N30
+cyclonev_lcell_comb \u_sar_register|sar_code~7 (
+// Equation(s):
+// \u_sar_register|sar_code~7_combout  = ( \u_sar_register|Decoder0~2_combout  & ( (!\u_sar_controller|bit_index [0] & ((!\u_sar_controller|bit_index [1] & (\u_sar_controller|state.SET_BIT~q )) # (\u_sar_controller|bit_index [1] & ((\u_sar_register|sar_code 
+// [7]))))) # (\u_sar_controller|bit_index [0] & (((\u_sar_register|sar_code [7])))) ) ) # ( !\u_sar_register|Decoder0~2_combout  & ( \u_sar_register|sar_code [7] ) )
+
+	.dataa(!\u_sar_controller|state.SET_BIT~q ),
+	.datab(!\u_sar_controller|bit_index [0]),
+	.datac(!\u_sar_controller|bit_index [1]),
+	.datad(!\u_sar_register|sar_code [7]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~7_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~7 .extended_lut = "off";
+defparam \u_sar_register|sar_code~7 .lut_mask = 64'h00FF00FF407F407F;
+defparam \u_sar_register|sar_code~7 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N32
+dffeas \u_sar_register|sar_code[7] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~7_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[7] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N56
+dffeas \u_sar_register|sar_code_result[7] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [7]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[7] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N54
+cyclonev_lcell_comb \u_sar_register|Decoder0~3 (
+// Equation(s):
+// \u_sar_register|Decoder0~3_combout  = ( !\u_sar_controller|bit_index [2] & ( !\u_sar_controller|bit_index [3] ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\u_sar_controller|bit_index [3]),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|bit_index [2]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|Decoder0~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|Decoder0~3 .extended_lut = "off";
+defparam \u_sar_register|Decoder0~3 .lut_mask = 64'hF0F0F0F000000000;
+defparam \u_sar_register|Decoder0~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N15
+cyclonev_lcell_comb \u_sar_register|sar_code~8 (
+// Equation(s):
+// \u_sar_register|sar_code~8_combout  = ( \u_sar_register|sar_code [8] & ( \u_sar_controller|Equal0~0_combout  & ( (((!\u_sar_controller|state.COMPARE~q ) # (!\u_sar_register|Decoder0~3_combout )) # (\u_sar_controller|state.SET_BIT~q )) # 
+// (\comparator_out~input_o ) ) ) ) # ( !\u_sar_register|sar_code [8] & ( \u_sar_controller|Equal0~0_combout  & ( (\u_sar_controller|state.SET_BIT~q  & \u_sar_register|Decoder0~3_combout ) ) ) ) # ( \u_sar_register|sar_code [8] & ( 
+// !\u_sar_controller|Equal0~0_combout  ) )
+
+	.dataa(!\comparator_out~input_o ),
+	.datab(!\u_sar_controller|state.SET_BIT~q ),
+	.datac(!\u_sar_controller|state.COMPARE~q ),
+	.datad(!\u_sar_register|Decoder0~3_combout ),
+	.datae(!\u_sar_register|sar_code [8]),
+	.dataf(!\u_sar_controller|Equal0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~8_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~8 .extended_lut = "off";
+defparam \u_sar_register|sar_code~8 .lut_mask = 64'h0000FFFF0033FFF7;
+defparam \u_sar_register|sar_code~8 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N17
+dffeas \u_sar_register|sar_code[8] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~8_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [8]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[8] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[8] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N5
+dffeas \u_sar_register|sar_code_result[8] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [8]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [8]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[8] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[8] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N39
+cyclonev_lcell_comb \u_sar_register|Decoder0~4 (
+// Equation(s):
+// \u_sar_register|Decoder0~4_combout  = ( !\u_sar_controller|bit_index [3] & ( (!\u_sar_controller|bit_index [2] & (((!\comparator_out~input_o  & \u_sar_controller|state.COMPARE~q )) # (\u_sar_controller|state.SET_BIT~q ))) ) )
+
+	.dataa(!\u_sar_controller|bit_index [2]),
+	.datab(!\u_sar_controller|state.SET_BIT~q ),
+	.datac(!\comparator_out~input_o ),
+	.datad(!\u_sar_controller|state.COMPARE~q ),
+	.datae(gnd),
+	.dataf(!\u_sar_controller|bit_index [3]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|Decoder0~4_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|Decoder0~4 .extended_lut = "off";
+defparam \u_sar_register|Decoder0~4 .lut_mask = 64'h22A222A200000000;
+defparam \u_sar_register|Decoder0~4 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N57
+cyclonev_lcell_comb \u_sar_register|sar_code~9 (
+// Equation(s):
+// \u_sar_register|sar_code~9_combout  = ( \u_sar_register|Decoder0~4_combout  & ( (!\u_sar_controller|bit_index [0] & ((!\u_sar_controller|bit_index [1] & ((\u_sar_register|sar_code [9]))) # (\u_sar_controller|bit_index [1] & 
+// (\u_sar_controller|state.SET_BIT~q )))) # (\u_sar_controller|bit_index [0] & (((\u_sar_register|sar_code [9])))) ) ) # ( !\u_sar_register|Decoder0~4_combout  & ( \u_sar_register|sar_code [9] ) )
+
+	.dataa(!\u_sar_controller|bit_index [0]),
+	.datab(!\u_sar_controller|state.SET_BIT~q ),
+	.datac(!\u_sar_controller|bit_index [1]),
+	.datad(!\u_sar_register|sar_code [9]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~4_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~9_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~9 .extended_lut = "off";
+defparam \u_sar_register|sar_code~9 .lut_mask = 64'h00FF00FF02F702F7;
+defparam \u_sar_register|sar_code~9 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N59
+dffeas \u_sar_register|sar_code[9] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~9_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [9]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[9] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[9] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N22
+dffeas \u_sar_register|sar_code_result[9] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [9]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [9]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[9] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[9] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N12
+cyclonev_lcell_comb \u_sar_register|sar_code~10 (
+// Equation(s):
+// \u_sar_register|sar_code~10_combout  = ( \u_sar_register|sar_code [10] & ( \u_sar_register|Decoder0~1_combout  & ( (((!\u_sar_register|Decoder0~3_combout ) # (!\u_sar_controller|state.COMPARE~q )) # (\u_sar_controller|state.SET_BIT~q )) # 
+// (\comparator_out~input_o ) ) ) ) # ( !\u_sar_register|sar_code [10] & ( \u_sar_register|Decoder0~1_combout  & ( (\u_sar_controller|state.SET_BIT~q  & \u_sar_register|Decoder0~3_combout ) ) ) ) # ( \u_sar_register|sar_code [10] & ( 
+// !\u_sar_register|Decoder0~1_combout  ) )
+
+	.dataa(!\comparator_out~input_o ),
+	.datab(!\u_sar_controller|state.SET_BIT~q ),
+	.datac(!\u_sar_register|Decoder0~3_combout ),
+	.datad(!\u_sar_controller|state.COMPARE~q ),
+	.datae(!\u_sar_register|sar_code [10]),
+	.dataf(!\u_sar_register|Decoder0~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~10_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~10 .extended_lut = "off";
+defparam \u_sar_register|sar_code~10 .lut_mask = 64'h0000FFFF0303FFF7;
+defparam \u_sar_register|sar_code~10 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N14
+dffeas \u_sar_register|sar_code[10] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~10_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [10]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[10] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[10] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N32
+dffeas \u_sar_register|sar_code_result[10] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(gnd),
+	.asdata(\u_sar_register|sar_code [10]),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [10]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[10] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[10] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X16_Y1_N18
+cyclonev_lcell_comb \u_sar_register|sar_code~11 (
+// Equation(s):
+// \u_sar_register|sar_code~11_combout  = ( \u_sar_register|Decoder0~4_combout  & ( (!\u_sar_controller|bit_index [0] & ((!\u_sar_controller|bit_index [1] & (\u_sar_controller|state.SET_BIT~q )) # (\u_sar_controller|bit_index [1] & ((\u_sar_register|sar_code 
+// [11]))))) # (\u_sar_controller|bit_index [0] & (((\u_sar_register|sar_code [11])))) ) ) # ( !\u_sar_register|Decoder0~4_combout  & ( \u_sar_register|sar_code [11] ) )
+
+	.dataa(!\u_sar_controller|bit_index [0]),
+	.datab(!\u_sar_controller|bit_index [1]),
+	.datac(!\u_sar_controller|state.SET_BIT~q ),
+	.datad(!\u_sar_register|sar_code [11]),
+	.datae(gnd),
+	.dataf(!\u_sar_register|Decoder0~4_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code~11_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code~11 .extended_lut = "off";
+defparam \u_sar_register|sar_code~11 .lut_mask = 64'h00FF00FF087F087F;
+defparam \u_sar_register|sar_code~11 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X16_Y1_N20
+dffeas \u_sar_register|sar_code[11] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code~11_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(\u_sar_controller|state.DONE~q ),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code [11]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code[11] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code[11] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X17_Y1_N39
+cyclonev_lcell_comb \u_sar_register|sar_code_result[11]~feeder (
+// Equation(s):
+// \u_sar_register|sar_code_result[11]~feeder_combout  = ( \u_sar_register|sar_code [11] )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\u_sar_register|sar_code [11]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\u_sar_register|sar_code_result[11]~feeder_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[11]~feeder .extended_lut = "off";
+defparam \u_sar_register|sar_code_result[11]~feeder .lut_mask = 64'h00000000FFFFFFFF;
+defparam \u_sar_register|sar_code_result[11]~feeder .shared_arith = "off";
+// synopsys translate_on
+
+// Location: FF_X17_Y1_N41
+dffeas \u_sar_register|sar_code_result[11] (
+	.clk(\clk~inputCLKENA0_outclk ),
+	.d(\u_sar_register|sar_code_result[11]~feeder_combout ),
+	.asdata(vcc),
+	.clrn(!\rst~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_sar_controller|state.DONE~q ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\u_sar_register|sar_code_result [11]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \u_sar_register|sar_code_result[11] .is_wysiwyg = "true";
+defparam \u_sar_register|sar_code_result[11] .power_up = "low";
+// synopsys translate_on
+
+// Location: LABCELL_X37_Y10_N3
+cyclonev_lcell_comb \~QUARTUS_CREATED_GND~I (
+// Equation(s):
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\~QUARTUS_CREATED_GND~I_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \~QUARTUS_CREATED_GND~I .extended_lut = "off";
+defparam \~QUARTUS_CREATED_GND~I .lut_mask = 64'h0000000000000000;
+defparam \~QUARTUS_CREATED_GND~I .shared_arith = "off";
+// synopsys translate_on
+
+endmodule

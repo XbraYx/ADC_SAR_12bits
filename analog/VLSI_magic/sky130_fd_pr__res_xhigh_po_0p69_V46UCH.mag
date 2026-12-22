@@ -1,0 +1,50 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796427770
+<< pwell >>
+rect -235 -2304 235 2304
+<< psubdiff >>
+rect -199 2234 199 2268
+rect -199 2172 -165 2234
+rect -199 -2234 -165 -2172
+rect 165 -2234 199 2234
+rect -199 -2268 199 -2234
+<< psubdiffcont >>
+rect -199 -2172 -165 2172
+<< xpolycontact >>
+rect -69 1706 69 2138
+rect -69 -2138 69 -1706
+<< xpolyres >>
+rect -69 -1706 69 1706
+<< locali >>
+rect -199 2234 199 2268
+rect -199 2172 -165 2234
+rect -199 -2234 -165 -2172
+rect 165 -2234 199 2234
+rect -199 -2268 199 -2234
+<< viali >>
+rect -53 1723 53 2120
+rect -199 -1340 -165 1340
+rect -53 -2120 53 -1723
+<< metal1 >>
+rect -59 2120 59 2132
+rect -59 1723 -53 2120
+rect 53 1723 59 2120
+rect -59 1711 59 1723
+rect -205 1340 -159 1352
+rect -205 -1340 -199 1340
+rect -165 -1340 -159 1340
+rect -205 -1352 -159 -1340
+rect -59 -1723 59 -1711
+rect -59 -2120 -53 -1723
+rect 53 -2120 59 -1723
+rect -59 -2132 59 -2120
+<< res0p69 >>
+rect -71 -1708 71 1708
+<< properties >>
+string FIXED_BBOX -182 -2251 182 2251
+string gencell sky130_fd_pr__res_xhigh_po_0p69
+string library sky130
+string parameters w 0.69 l 17.062 m 1 nx 1 wmin 0.690 lmin 0.50 rho 2000 val 50.0k dummy 0 dw 0.0 term 188.2 sterm 0.0 caplen 0 wmax 0.690 guard 1 glc 1 grc 0 gtc 0 gbc 0 compatible {sky130_fd_pr__res_xhigh_po_0p35  sky130_fd_pr__res_xhigh_po_0p69 sky130_fd_pr__res_xhigh_po_1p41  sky130_fd_pr__res_xhigh_po_2p85 sky130_fd_pr__res_xhigh_po_5p73} full_metal 1 n_guard 0 hv_guard 0 vias 1 viagb 0 viagt 0 viagl 60 viagr 0
+<< end >>

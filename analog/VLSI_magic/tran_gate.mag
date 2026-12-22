@@ -1,0 +1,66 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795734031
+<< locali >>
+rect 200 1504 320 1542
+rect 218 262 316 300
+<< metal1 >>
+rect 276 2252 1148 2322
+rect 400 2154 1042 2190
+rect 160 1566 336 2014
+rect 1108 1832 1262 1908
+rect 430 1380 474 1410
+rect 338 1190 404 1326
+rect 160 1134 404 1190
+rect 338 990 404 1134
+rect 446 954 474 1380
+rect 984 1238 1030 1312
+rect 984 1228 1042 1238
+rect 1036 1098 1042 1228
+rect 984 1090 1042 1098
+rect 984 1008 1030 1090
+rect 1072 1008 1118 1312
+rect 430 920 474 954
+rect 158 354 334 802
+rect 620 166 1028 174
+rect 620 152 1048 166
+rect 620 140 1028 152
+rect 620 112 660 140
+rect 382 78 660 112
+rect 954 8 1146 64
+rect 274 -46 1146 8
+<< via1 >>
+rect 984 1098 1036 1228
+<< metal2 >>
+rect 984 1228 1262 1242
+rect 1036 1098 1262 1228
+rect 984 1092 1262 1098
+use sky130_fd_pr__nfet_01v8_2J4AK9  sky130_fd_pr__nfet_01v8_2J4AK9_0
+timestamp 1795648156
+transform 1 0 1051 0 1 581
+box -211 -579 211 579
+use sky130_fd_pr__nfet_01v8_ZH42FF  sky130_fd_pr__nfet_01v8_ZH42FF_0
+timestamp 1795571930
+transform 1 0 371 0 1 550
+box -211 -610 211 610
+use sky130_fd_pr__pfet_01v8_MPGK7S  sky130_fd_pr__pfet_01v8_MPGK7S_0
+timestamp 1795571930
+transform 1 0 371 0 1 1744
+box -211 -584 211 584
+use sky130_fd_pr__pfet_01v8_NUEN6S  sky130_fd_pr__pfet_01v8_NUEN6S_0
+timestamp 1795648156
+transform 1 0 1051 0 1 1744
+box -211 -584 211 584
+<< labels >>
+flabel metal1 160 1818 160 1818 0 FreeSans 320 0 0 0 Vp
+port 0 nsew
+flabel metal1 160 600 160 600 0 FreeSans 320 0 0 0 Vn
+port 1 nsew
+flabel metal1 162 1166 162 1166 0 FreeSans 320 0 0 0 CLK
+port 2 nsew
+flabel metal1 1260 1868 1260 1868 0 FreeSans 320 0 0 0 Cap_mim
+port 6 nsew
+flabel metal2 1260 1172 1260 1172 0 FreeSans 320 0 0 0 Vref
+port 7 nsew
+<< end >>

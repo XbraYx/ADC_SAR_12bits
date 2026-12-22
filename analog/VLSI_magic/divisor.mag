@@ -1,0 +1,48 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796533537
+<< metal1 >>
+rect 600 520 1080 640
+rect 4780 380 5180 620
+rect 5360 440 5460 620
+rect 4780 260 5380 380
+rect 600 40 1080 160
+rect 4780 40 5180 260
+rect 5420 140 5500 240
+rect 5400 120 5500 140
+rect 5400 60 5420 120
+rect 5480 60 5500 120
+rect 5400 40 5500 60
+rect 980 -40 1080 40
+rect 5540 -40 5600 220
+rect 980 -100 5600 -40
+<< via1 >>
+rect 5420 60 5480 120
+<< metal2 >>
+rect 5400 120 5500 140
+rect 5400 60 5420 120
+rect 5480 60 5500 120
+rect 5400 -100 5500 60
+use sky130_fd_pr__nfet_01v8_JCQKR2  sky130_fd_pr__nfet_01v8_JCQKR2_0
+timestamp 1796427770
+transform -1 0 5411 0 1 339
+box -211 -279 211 279
+use sky130_fd_pr__res_xhigh_po_0p69_49NPYQ  sky130_fd_pr__res_xhigh_po_0p69_49NPYQ_0
+timestamp 1796427770
+transform 0 1 2904 -1 0 575
+box -235 -2304 235 2304
+use sky130_fd_pr__res_xhigh_po_0p69_V46UCH  sky130_fd_pr__res_xhigh_po_0p69_V46UCH_0
+timestamp 1796427770
+transform 0 1 2904 -1 0 95
+box -235 -2304 235 2304
+<< labels >>
+flabel metal1 620 580 620 580 0 FreeSans 1600 0 0 0 Vp
+port 0 nsew
+flabel metal1 620 100 620 100 0 FreeSans 1600 0 0 0 Vn
+port 1 nsew
+flabel metal1 5420 600 5420 600 0 FreeSans 1600 0 0 0 En
+port 2 nsew
+flabel via1 5460 80 5460 80 0 FreeSans 1600 0 0 0 Vref_2
+port 3 nsew
+<< end >>

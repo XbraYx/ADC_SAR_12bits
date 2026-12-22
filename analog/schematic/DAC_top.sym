@@ -1,0 +1,135 @@
+v {xschem version=3.1.0 file_version=1.2}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+
+T {@symname} -49.5 -6 0 0 0.3 0.3 {}
+T {@name} 135 -412 0 0 0.2 0.2 {}
+L 4 -130 -400 130 -400 {}
+L 4 -130 400 130 400 {}
+L 4 -130 -400 -130 400 {}
+L 4 130 -400 130 400 {}
+B 5 147.5 -392.5 152.5 -387.5 {name=LSB_cap32_crtl_Vin dir=inout }
+L 7 130 -390 150 -390 {}
+T {LSB_cap32_crtl_Vin} 125 -394 0 1 0.2 0.2 {}
+B 5 147.5 -372.5 152.5 -367.5 {name=LSB_cap32_crtl_Vp dir=inout }
+L 7 130 -370 150 -370 {}
+T {LSB_cap32_crtl_Vp} 125 -374 0 1 0.2 0.2 {}
+B 5 147.5 -352.5 152.5 -347.5 {name=LSB_cap32_crtl_Vn dir=inout }
+L 7 130 -350 150 -350 {}
+T {LSB_cap32_crtl_Vn} 125 -354 0 1 0.2 0.2 {}
+B 5 147.5 -332.5 152.5 -327.5 {name=LSB_cap16_crtl_Vp dir=inout }
+L 7 130 -330 150 -330 {}
+T {LSB_cap16_crtl_Vp} 125 -334 0 1 0.2 0.2 {}
+B 5 147.5 -312.5 152.5 -307.5 {name=LSB_cap16_crtl_Vn dir=inout }
+L 7 130 -310 150 -310 {}
+T {LSB_cap16_crtl_Vn} 125 -314 0 1 0.2 0.2 {}
+B 5 147.5 -292.5 152.5 -287.5 {name=LSB_cap16_crtl_Vin dir=inout }
+L 7 130 -290 150 -290 {}
+T {LSB_cap16_crtl_Vin} 125 -294 0 1 0.2 0.2 {}
+B 5 147.5 -272.5 152.5 -267.5 {name=LSB_cap8_crtl_Vin dir=inout }
+L 7 130 -270 150 -270 {}
+T {LSB_cap8_crtl_Vin} 125 -274 0 1 0.2 0.2 {}
+B 5 147.5 -252.5 152.5 -247.5 {name=LSB_cap8_crtl_Vp dir=inout }
+L 7 130 -250 150 -250 {}
+T {LSB_cap8_crtl_Vp} 125 -254 0 1 0.2 0.2 {}
+B 5 147.5 -232.5 152.5 -227.5 {name=LSB_cap8_crtl_Vn dir=inout }
+L 7 130 -230 150 -230 {}
+T {LSB_cap8_crtl_Vn} 125 -234 0 1 0.2 0.2 {}
+B 5 147.5 -212.5 152.5 -207.5 {name=LSB_cap4_crtl_Vn dir=inout }
+L 7 130 -210 150 -210 {}
+T {LSB_cap4_crtl_Vn} 125 -214 0 1 0.2 0.2 {}
+B 5 147.5 -192.5 152.5 -187.5 {name=LSB_cap4_crtl_Vin dir=inout }
+L 7 130 -190 150 -190 {}
+T {LSB_cap4_crtl_Vin} 125 -194 0 1 0.2 0.2 {}
+B 5 147.5 -172.5 152.5 -167.5 {name=LSB_cap4_crtl_Vp dir=inout }
+L 7 130 -170 150 -170 {}
+T {LSB_cap4_crtl_Vp} 125 -174 0 1 0.2 0.2 {}
+B 5 147.5 -152.5 152.5 -147.5 {name=LSB_cap2_crtl_Vn dir=inout }
+L 7 130 -150 150 -150 {}
+T {LSB_cap2_crtl_Vn} 125 -154 0 1 0.2 0.2 {}
+B 5 147.5 -132.5 152.5 -127.5 {name=LSB_cap2_crtl_Vp dir=inout }
+L 7 130 -130 150 -130 {}
+T {LSB_cap2_crtl_Vp} 125 -134 0 1 0.2 0.2 {}
+B 5 147.5 -112.5 152.5 -107.5 {name=LSB_cap2_crtl_Vin dir=inout }
+L 7 130 -110 150 -110 {}
+T {LSB_cap2_crtl_Vin} 125 -114 0 1 0.2 0.2 {}
+B 5 147.5 -92.5 152.5 -87.5 {name=LSB_cap1_crtl_Vp dir=inout }
+L 7 130 -90 150 -90 {}
+T {LSB_cap1_crtl_Vp} 125 -94 0 1 0.2 0.2 {}
+B 5 147.5 -72.5 152.5 -67.5 {name=LSB_cap1_crtl_Vn dir=inout }
+L 7 130 -70 150 -70 {}
+T {LSB_cap1_crtl_Vn} 125 -74 0 1 0.2 0.2 {}
+B 5 147.5 -52.5 152.5 -47.5 {name=LSB_cap1_crtl_Vin dir=inout }
+L 7 130 -50 150 -50 {}
+T {LSB_cap1_crtl_Vin} 125 -54 0 1 0.2 0.2 {}
+B 5 147.5 -32.5 152.5 -27.5 {name=Vp dir=inout }
+L 7 130 -30 150 -30 {}
+T {Vp} 125 -34 0 1 0.2 0.2 {}
+B 5 147.5 -12.5 152.5 -7.5 {name=Vn dir=inout }
+L 7 130 -10 150 -10 {}
+T {Vn} 125 -14 0 1 0.2 0.2 {}
+B 5 147.5 7.5 152.5 12.5 {name=Vin dir=inout }
+L 7 130 10 150 10 {}
+T {Vin} 125 6 0 1 0.2 0.2 {}
+B 5 -152.5 -392.5 -147.5 -387.5 {name=En dir=in }
+L 4 -150 -390 -130 -390 {}
+T {En} -125 -394 0 0 0.2 0.2 {}
+B 5 147.5 27.5 152.5 32.5 {name=MSB_cap32_ctrl_Vn dir=inout }
+L 7 130 30 150 30 {}
+T {MSB_cap32_ctrl_Vn} 125 26 0 1 0.2 0.2 {}
+B 5 147.5 47.5 152.5 52.5 {name=MSB_cap32_ctrl_Vin dir=inout }
+L 7 130 50 150 50 {}
+T {MSB_cap32_ctrl_Vin} 125 46 0 1 0.2 0.2 {}
+B 5 147.5 67.5 152.5 72.5 {name=Vdac dir=inout }
+L 7 130 70 150 70 {}
+T {Vdac} 125 66 0 1 0.2 0.2 {}
+B 5 147.5 87.5 152.5 92.5 {name=MSB_cap32_ctrl_Vp dir=inout }
+L 7 130 90 150 90 {}
+T {MSB_cap32_ctrl_Vp} 125 86 0 1 0.2 0.2 {}
+B 5 147.5 107.5 152.5 112.5 {name=MSB_cap16_ctrl_Vn dir=inout }
+L 7 130 110 150 110 {}
+T {MSB_cap16_ctrl_Vn} 125 106 0 1 0.2 0.2 {}
+B 5 147.5 127.5 152.5 132.5 {name=MSB_cap16_ctrl_Vin dir=inout }
+L 7 130 130 150 130 {}
+T {MSB_cap16_ctrl_Vin} 125 126 0 1 0.2 0.2 {}
+B 5 147.5 147.5 152.5 152.5 {name=MSB_cap16_ctrl_Vp dir=inout }
+L 7 130 150 150 150 {}
+T {MSB_cap16_ctrl_Vp} 125 146 0 1 0.2 0.2 {}
+B 5 147.5 167.5 152.5 172.5 {name=MSB_cap8_ctrl_Vn dir=inout }
+L 7 130 170 150 170 {}
+T {MSB_cap8_ctrl_Vn} 125 166 0 1 0.2 0.2 {}
+B 5 147.5 187.5 152.5 192.5 {name=MSB_cap8_ctrl_Vin dir=inout }
+L 7 130 190 150 190 {}
+T {MSB_cap8_ctrl_Vin} 125 186 0 1 0.2 0.2 {}
+B 5 147.5 207.5 152.5 212.5 {name=MSB_cap8_ctrl_Vp dir=inout }
+L 7 130 210 150 210 {}
+T {MSB_cap8_ctrl_Vp} 125 206 0 1 0.2 0.2 {}
+B 5 147.5 227.5 152.5 232.5 {name=MSB_cap4_ctrl_Vn dir=inout }
+L 7 130 230 150 230 {}
+T {MSB_cap4_ctrl_Vn} 125 226 0 1 0.2 0.2 {}
+B 5 147.5 247.5 152.5 252.5 {name=MSB_cap4_ctrl_Vin dir=inout }
+L 7 130 250 150 250 {}
+T {MSB_cap4_ctrl_Vin} 125 246 0 1 0.2 0.2 {}
+B 5 147.5 267.5 152.5 272.5 {name=MSB_cap4_ctrl_Vp dir=inout }
+L 7 130 270 150 270 {}
+T {MSB_cap4_ctrl_Vp} 125 266 0 1 0.2 0.2 {}
+B 5 147.5 287.5 152.5 292.5 {name=MSB_cap2_ctrl_Vn dir=inout }
+L 7 130 290 150 290 {}
+T {MSB_cap2_ctrl_Vn} 125 286 0 1 0.2 0.2 {}
+B 5 147.5 307.5 152.5 312.5 {name=MSB_cap2_ctrl_Vin dir=inout }
+L 7 130 310 150 310 {}
+T {MSB_cap2_ctrl_Vin} 125 306 0 1 0.2 0.2 {}
+B 5 147.5 327.5 152.5 332.5 {name=MSB_cap2_ctrl_Vp dir=inout }
+L 7 130 330 150 330 {}
+T {MSB_cap2_ctrl_Vp} 125 326 0 1 0.2 0.2 {}
+B 5 147.5 347.5 152.5 352.5 {name=MSB_cap1_ctrl_Vn dir=inout }
+L 7 130 350 150 350 {}
+T {MSB_cap1_ctrl_Vn} 125 346 0 1 0.2 0.2 {}
+B 5 147.5 367.5 152.5 372.5 {name=MSB_cap1_ctrl_Vin dir=inout }
+L 7 130 370 150 370 {}
+T {MSB_cap1_ctrl_Vin} 125 366 0 1 0.2 0.2 {}
+B 5 147.5 387.5 152.5 392.5 {name=MSB_cap1_ctrl_Vp dir=inout }
+L 7 130 390 150 390 {}
+T {MSB_cap1_ctrl_Vp} 125 386 0 1 0.2 0.2 {}

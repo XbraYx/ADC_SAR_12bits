@@ -1,0 +1,6 @@
+BEGIN 1:sar_controller:fast:work
+    load_bit :  1:tb_ADC_SAR:fast:work
+    bit_index :  1:tb_ADC_SAR:fast:work
+    clear_bit :  1:tb_ADC_SAR:fast:work
+    state :  1:tb_ADC_SAR:fast:work
+END 

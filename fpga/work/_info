@@ -1,0 +1,225 @@
+m255
+K4
+z2
+Z0 !s12c _opt4
+Z1 !s99 nomlopt
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+Z2 !s12c _opt3
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+Z3 !s12c _opt2
+R1
+R3
+R1
+Z4 !s12c _opt1
+R1
+R4
+R1
+R4
+R1
+R4
+R1
+!s12c _opt
+R1
+!s11f vlog 2024.3 2024.09, Sep 10 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z5 dC:/Users/LeonelTemp/Downloads/fisico
+T_opt
+!s110 1792258225
+VV3>MEjk[^2EOeSoNdD4CZ1
+Z6 04 10 4 work tb_ADC_SAR fast 0
+=1-b42e99f580e0-6ad3b0b0-2a4-376c
+R1
+Z7 !s12f OEM100
+Z8 !s12b OEM100
+Z9 !s124 OEM10U4 
+Z10 !s135 nogc
+Z11 o-quiet -auto_acc_if_foreign -work work +acc
+Z12 tCvgOpt 0
+n@_opt
+Z13 OL;O;2024.3;79
+R5
+T_opt1
+!s110 1792260613
+VYK@?V?kXIN]lbbLmV5?n02
+R6
+=1-b42e99f580e0-6ad3ba04-2e8-359c
+R1
+R7
+R8
+R9
+R10
+R11
+R12
+n@_opt1
+R13
+R5
+T_opt2
+!s110 1792285520
+VVTS_dBE?Tj6Q<Y=0`cY`A3
+R6
+=1-b42e99f580e0-6ad41b50-113-426c
+R1
+R7
+R8
+R9
+R10
+R11
+R12
+n@_opt2
+R13
+R5
+T_opt3
+!s110 1792301532
+V^6HR:nH@[MI>PiKKDX4:k2
+R6
+=1-b42e99f580e0-6ad459db-2e1-5b10
+R1
+R7
+R8
+R9
+R10
+R11
+R12
+n@_opt3
+R13
+R5
+T_opt4
+!s110 1792371144
+V:bg46JVAGTDX><b@Hnc=33
+R6
+=1-b42e99f580e0-6ad569c7-228-5bc4
+R1
+R7
+R8
+R9
+R10
+R11
+R12
+n@_opt4
+R13
+vADC_SAR
+2ADC_SAR.v
+Z14 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+Z15 !s110 1792371141
+!i10b 1
+!s100 `1He=XgUHVM6QeeEIGUC03
+I7z[Y7G?h8`hLlE^Go1c7]3
+S1
+R5
+w1792213198
+8ADC_SAR.v
+FADC_SAR.v
+!i122 0
+Z16 L0 1 75
+Z17 VDg1SIo80bB@j0V0VzS_@n1
+Z18 OL;L;2024.3;79
+r1
+!s85 0
+31
+Z19 !s108 1792371141.000000
+!s107 ADC_SAR.v|
+!s90 -reportprogress|300|-sv|ADC_SAR.v|
+!i113 0
+Z20 o-sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R12
+n@a@d@c_@s@a@r
+vsar_controller
+2sar_controller.v
+R14
+R15
+!i10b 1
+!s100 9z?BL^Z8<G><A6QOjUiDC3
+IP=2VEOQMMBCdWg1emB0eF0
+S1
+R5
+w1792213321
+8sar_controller.v
+Fsar_controller.v
+!i122 1
+L0 1 241
+R17
+R18
+r1
+!s85 0
+31
+R19
+!s107 sar_controller.v|
+!s90 -reportprogress|300|-sv|sar_controller.v|
+!i113 0
+R20
+R12
+vsar_register
+2sar_register.v
+R14
+Z21 !s110 1792371142
+!i10b 1
+!s100 e1;Hf0Ue2I0OWT0NcGTCg1
+IUZlUzeY@GcYJm?bz^oZQB1
+S1
+R5
+w1792213123
+8sar_register.v
+Fsar_register.v
+!i122 2
+R16
+R17
+R18
+r1
+!s85 0
+31
+Z22 !s108 1792371142.000000
+!s107 sar_register.v|
+!s90 -reportprogress|300|-sv|sar_register.v|
+!i113 0
+R20
+R12
+vtb_ADC_SAR
+2tb_ADC_SAR.v
+R14
+R21
+!i10b 1
+!s100 9a9QSQLGB3@Eb=`_USZGN3
+ITEH@aoK4WnjZTWNz]Jebo2
+S1
+R5
+w1792371133
+8tb_ADC_SAR.v
+Ftb_ADC_SAR.v
+!i122 3
+L0 3 457
+R17
+R18
+r1
+!s85 0
+31
+R22
+!s107 tb_ADC_SAR.v|
+!s90 -reportprogress|300|-sv|tb_ADC_SAR.v|
+!i113 0
+R20
+R12
+ntb_@a@d@c_@s@a@r

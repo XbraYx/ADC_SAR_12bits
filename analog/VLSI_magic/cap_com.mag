@@ -1,0 +1,116 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796012807
+<< metal4 >>
+rect 238 760 12440 820
+rect 238 679 357 760
+rect 244 626 348 679
+rect 1044 619 1148 760
+rect 1844 617 1948 760
+rect 2644 614 2748 760
+rect 3444 617 3548 760
+rect 4244 617 4348 760
+rect 5044 617 5148 760
+rect 5844 617 5948 760
+rect 6644 617 6748 760
+rect 7444 617 7548 760
+rect 8244 617 8348 760
+rect 9044 617 9148 760
+rect 9844 617 9948 760
+rect 10644 617 10748 760
+rect 11444 617 11548 760
+rect 12247 -777 12351 760
+rect 12760 352 12820 500
+rect 12629 284 12820 352
+rect 12760 80 12820 284
+rect 564 -2240 668 -2135
+rect 1364 -2240 1468 -2135
+rect 2164 -2240 2268 -2135
+rect 2964 -2240 3068 -2135
+rect 3764 -2240 3868 -2135
+rect 4564 -2240 4668 -2135
+rect 5364 -2240 5468 -2135
+rect 6164 -2240 6268 -1935
+rect 6964 -2240 7068 -2135
+rect 7764 -2240 7868 -2135
+rect 8564 -2240 8668 -2135
+rect 9364 -2240 9468 -2135
+rect 560 -2300 6269 -2240
+rect 6960 -2300 9480 -2240
+rect 10164 -2260 10268 -2135
+rect 10964 -2260 11068 -2135
+rect 11764 -2260 11868 -2135
+rect 12567 -2260 12671 -2123
+rect 10160 -2320 11080 -2260
+rect 11280 -2320 11880 -2260
+rect 12100 -2320 12680 -2260
+use sky130_fd_pr__cap_mim_m3_1_F4GAMD  sky130_fd_pr__cap_mim_m3_1_F4GAMD_0
+timestamp 1796012549
+transform 1 0 12350 0 1 -1440
+box -350 -700 349 700
+use sky130_fd_pr__cap_mim_m3_1_FJFAMD  sky130_fd_pr__cap_mim_m3_1_FJFAMD_0
+timestamp 1796012549
+transform 1 0 12330 0 1 300
+box -350 -300 349 300
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_0
+timestamp 1796003910
+transform 1 0 1146 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_1
+timestamp 1796003910
+transform 1 0 346 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_2
+timestamp 1796003910
+transform 1 0 7546 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_3
+timestamp 1796003910
+transform 1 0 1946 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_4
+timestamp 1796003910
+transform 1 0 2746 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_5
+timestamp 1796003910
+transform 1 0 3546 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_6
+timestamp 1796003910
+transform 1 0 4346 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_7
+timestamp 1796003910
+transform 1 0 5146 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_8
+timestamp 1796003910
+transform 1 0 5946 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_9
+timestamp 1796003910
+transform 1 0 6746 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_10
+timestamp 1796003910
+transform 1 0 11546 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_11
+timestamp 1796003910
+transform 1 0 8346 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_12
+timestamp 1796003910
+transform 1 0 9146 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_13
+timestamp 1796003910
+transform 1 0 9946 0 1 -748
+box -350 -1400 349 1400
+use sky130_fd_pr__cap_mim_m3_1_FQHAMD  sky130_fd_pr__cap_mim_m3_1_FQHAMD_14
+timestamp 1796003910
+transform 1 0 10746 0 1 -748
+box -350 -1400 349 1400
+<< end >>

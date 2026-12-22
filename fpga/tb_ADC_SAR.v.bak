@@ -1,0 +1,258 @@
+`timescale 1ns/1ps
+
+module tb_ADC_SAR;
+
+    parameter N_BITS = 12;
+
+    //==================================================
+    // Parámetros de la señal
+    //==================================================
+
+    parameter SAMPLE_PERIOD  = 100000;
+    parameter SAMPLES_PERIOD = 100;
+
+    parameter FS_HZ  = 10000;
+    parameter FIN_HZ = 100;
+
+    parameter TS = 10000;
+
+    //==================================================
+    // Señales del ADC
+    //==================================================
+
+    reg clk;
+    reg rst;
+    reg start;
+    wire comparator_out;
+
+    wire busy;
+    wire done;
+
+    wire [N_BITS-1:0] sar_code_result;
+    wire [N_BITS-1:0] sar_code;
+
+    //==================================================
+    // Señal de entrada
+    //==================================================
+
+    reg [N_BITS-1:0] vin_code;
+
+    //==================================================
+    // Arreglo de muestras de la senoide
+    //==================================================
+
+    reg [N_BITS-1:0] sine_samples [0:SAMPLES_PERIOD-1];
+
+    integer sample_index;
+
+    //==================================================
+    // DUT
+    //==================================================
+
+    ADC_SAR #(
+        .N_BITS(N_BITS)
+    ) dut (
+        .clk              (clk),
+        .rst              (rst),
+        .start            (start),
+        .comparator_out   (comparator_out),
+
+        .busy             (busy),
+        .done             (done),
+        .sar_code         (sar_code),
+        .sar_code_result  (sar_code_result)
+    );
+
+    //==================================================
+    // Generador de clock
+    // 100 MHz
+    //
+    // Periodo = 10 ns
+    //==================================================
+
+    initial begin
+        clk = 1'b0;
+
+        forever #5 clk = ~clk;
+    end
+
+    //==================================================
+    // DAC ideal
+    //
+    // Por ahora:
+    //
+    // DAC_code = SAR_code
+    //==================================================
+
+    wire [N_BITS-1:0] dac_code;
+
+    assign dac_code = sar_code;
+
+    //==================================================
+    // Comparador ideal
+    //
+    // VIN >= VDAC
+    //==================================================
+
+    assign comparator_out = (vin_code >= dac_code);
+
+    //==================================================
+    // Generación de la tabla de seno
+    //==================================================
+
+    real angle;
+    real sine_value;
+    real normalized_value;
+
+    integer i;
+    integer code_value;
+
+    initial begin
+
+        for (i = 0; i < SAMPLES_PERIOD; i = i + 1) begin
+
+            angle = 2.0 * 3.141592653589793 *
+                    i / SAMPLES_PERIOD;
+
+            sine_value = $sin(angle);
+
+            normalized_value =
+                    (1.0 + sine_value) / 2.0;
+
+            code_value =
+                    $rtoi(
+                        normalized_value *
+                        ((1 << N_BITS) - 1)
+                        + 0.5
+                    );
+
+            sine_samples[i] = code_value;
+
+            //==========================================
+            // DEBUG
+            //==========================================
+
+            $display(
+                "i=%0d | sine=%f | normalized=%f | code=%0d",
+                i,
+                sine_value,
+                normalized_value,
+                code_value
+            );
+
+        end
+
+    end
+
+    //==================================================
+    // MONITOR DEL ADC
+    //==================================================
+
+    always @(posedge clk) begin
+
+        $display(
+            "TIME=%0t | VIN=%0d | SAR=%0d | COMP=%b | STATE=%0d | BIT=%0d | LOAD=%b | CLEAR=%b | DONE=%b",
+            $time,
+            vin_code,
+            sar_code_result,
+            comparator_out,
+            dut.u_sar_controller.state,
+            dut.u_sar_controller.bit_index,
+            dut.u_sar_controller.load_bit,
+            dut.u_sar_controller.clear_bit,
+            done
+        );
+
+    end
+
+    //==================================================
+    // SAMPLE & HOLD
+    //
+    // Fs = 10 kHz
+    // Ts = 100 us
+    //==================================================
+
+    initial begin
+
+        sample_index = 0;
+        vin_code     = {N_BITS{1'b0}};
+
+        wait(rst == 1'b0);
+
+        vin_code = sine_samples[sample_index];
+
+        forever begin
+
+            // Mantener la muestra actual durante Ts
+            #(SAMPLE_PERIOD);
+
+            // Avanzar a la siguiente muestra
+            sample_index = sample_index + 1;
+
+            // Después de 100 muestras volvemos a la muestra 0
+            if (sample_index == SAMPLES_PERIOD)
+                sample_index = 0;
+
+            // Tomar nueva muestra
+            vin_code = sine_samples[sample_index];
+
+            $display(
+                "SAMPLE/HOLD | TIME=%0t ns | SAMPLE=%0d | VIN=%0d (%b)",
+                $time,
+                sample_index,
+                vin_code,
+                vin_code
+            );
+
+        end
+
+    end
+
+    //==================================================
+    // Secuencia de conversiones SAR
+    //==================================================
+
+    initial begin
+
+        rst   = 1'b1;
+        start = 1'b0;
+
+        #20;
+
+        rst = 1'b0;
+
+        #100;
+
+        forever begin
+
+            // Iniciar conversión
+            start = 1'b1;
+
+            @(posedge clk);
+
+            #1;
+
+            start = 1'b0;
+
+            // Esperar a que termine
+            wait(done == 1'b1);
+
+            #1;
+
+            $display(
+                "CONVERSION | TIME=%0t | VIN=%0d | SAR=%0d",
+                $time,
+                vin_code,
+                sar_code_result
+            );
+
+            // Esperar a que termine el pulso DONE
+            @(posedge clk);
+
+            #1;
+
+        end
+
+    end
+
+endmodule

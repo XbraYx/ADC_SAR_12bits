@@ -1,0 +1,38 @@
+# Quartus
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qws
+*.sof
+*.pof
+*.jdi
+
+# Simulación digital (ModelSim / Questa / UVM)
+work/
+transcript
+*.wlf
+*.vcd
+*.vstf
+*.ucdb
+modelsim.ini
+
+# Cadence
+*.cdslck
+CDS.log*
+libManager.log*
+*.raw
+*.psf
+
+# Python / MATLAB
+__pycache__/
+*.pyc
+*.asv
+
+# Windows y temporales
+*.lnk
+*.bak
+*.log
+Thumbs.db
+desktop.ini

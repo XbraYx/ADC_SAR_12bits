@@ -1,0 +1,73 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795414999
+<< poly >>
+rect -600 628 -470 658
+rect -600 580 -580 628
+rect -492 580 -470 628
+rect -600 540 -470 580
+<< polycont >>
+rect -580 580 -492 628
+<< locali >>
+rect -600 628 -470 640
+rect -600 580 -580 628
+rect -492 580 -470 628
+rect -600 566 -470 580
+rect -502 -1694 -442 -1474
+rect -502 -1704 -398 -1694
+rect -502 -1788 -482 -1704
+rect -406 -1788 -398 -1704
+rect -502 -1800 -398 -1788
+<< viali >>
+rect -580 580 -492 628
+rect -482 -1788 -406 -1704
+<< metal1 >>
+rect -592 774 166 816
+rect -592 628 -476 774
+rect -592 580 -580 628
+rect -492 580 -476 628
+rect 116 618 166 774
+rect -592 570 -476 580
+rect -898 192 -806 282
+rect 72 -360 118 -242
+rect -840 -438 118 -360
+rect 72 -628 118 -438
+rect 160 -400 206 -234
+rect 160 -462 352 -400
+rect 160 -626 206 -462
+rect -894 -1020 -842 -1016
+rect -894 -1106 -676 -1020
+rect -856 -1114 -676 -1106
+rect -834 -1120 -676 -1114
+rect 118 -1694 164 -1468
+rect -524 -1704 164 -1694
+rect -524 -1788 -482 -1704
+rect -406 -1788 164 -1704
+rect -524 -1794 164 -1788
+use inversor  inversor_0
+timestamp 1795414999
+transform 1 0 -1752 0 -1 3200
+box 908 2656 1422 4790
+use sky130_fd_pr__nfet_01v8_ARP6KR  sky130_fd_pr__nfet_01v8_ARP6KR_0
+timestamp 1795392608
+transform 1 0 141 0 1 187
+box -211 -579 211 579
+use sky130_fd_pr__pfet_01v8_AABBJB  sky130_fd_pr__pfet_01v8_AABBJB_0
+timestamp 1795394196
+transform -1 0 139 0 -1 -1058
+box -211 -584 211 584
+<< labels >>
+flabel metal1 -836 -398 -836 -398 0 FreeSans 240 0 0 0 Vref
+port 5 nsew
+flabel metal1 350 -430 350 -430 0 FreeSans 240 0 0 0 MIM_IN
+port 6 nsew
+rlabel space -798 -508 -798 -508 0 CTRL
+port 12 nsew
+rlabel metal1 -546 720 -546 720 0 CTRL
+port 12 nsew
+rlabel metal1 -866 -1076 -866 -1076 0 Vp
+port 14 nsew
+rlabel metal1 -876 236 -876 238 0 tierra
+port 15 nsew
+<< end >>
